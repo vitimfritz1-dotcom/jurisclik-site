@@ -546,10 +546,112 @@ h1 .fx-shine,.fx-shine{background:linear-gradient(100deg,#fff 30%,var(--neon) 50
 @keyframes fxShine{0%,40%{background-position:120% 0}100%{background-position:-120% 0}}
 @media(prefers-reduced-motion:reduce){.fx-aurora,.fx-progress,.hero .fx-spot{display:none}.btn-neon::after,.fx-glowborder::before,.fx-shine{animation:none!important}.fx-shine{color:#fff;background:none}}
 @media(hover:none){.hero .fx-spot{display:none}}
-@media(max-width:900px){.fx-aurora{display:none}.fx-progress{display:none}}
+@media(max-width:900px){.fx-aurora{display:none}}
 html{overflow-anchor:auto}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}.rc-row{opacity:1;transform:none}}
+
+/* ===================== NARRATIVA (storytelling) ===================== */
+/* capítulos */
+.cap{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--neon-ink);margin-bottom:14px}
+.cap b{font-weight:500;color:var(--ink);background:var(--neon);border-radius:6px;padding:2px 6px;letter-spacing:.04em}
+.cap::after{content:"";width:28px;height:1px;background:currentColor;opacity:.5}
+.dark .cap{color:var(--neon)}.dark .cap b{background:var(--neon);color:var(--ink)}
+/* títulos palavra por palavra */
+.hx-w{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(6px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1),filter .6s ease;transition-delay:calc(var(--i)*45ms)}
+.rev.on .hx-w,.hx-vis .hx-w{opacity:1;transform:none;filter:none}
+/* ---------- Um dia com o JurisClik ---------- */
+.hx-dia{position:relative;background:var(--ink);color:#fff;overflow:clip}
+.hx-dia::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 30% 10%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 30% 10%,#000 20%,transparent 75%)}
+.hx-dia h2{color:#fff}.hx-dia .lead{color:var(--on-dark-mid)}
+.hx-grid{position:relative;display:grid;grid-template-columns:1fr;gap:28px;margin-top:40px}
+@media(min-width:1024px){.hx-grid{grid-template-columns:minmax(0,1fr) 440px;gap:64px}}
+.hx-steps{position:relative;padding:0 0 0 34px}.hx-ol{list-style:none;margin:0;padding:0}
+.hx-rail{position:absolute;left:11px;top:8px;bottom:8px;width:2px;border-radius:2px;background:rgba(255,255,255,.08)}
+.hx-rail i{position:absolute;left:0;top:0;width:100%;height:0;border-radius:2px;background:linear-gradient(180deg,var(--neon),#9EFF00);box-shadow:0 0 14px rgba(226,255,26,.7)}
+.hx-step{position:relative;padding:0 0 36px;opacity:.38;transition:opacity .5s ease}
+.hx-step:last-child{padding-bottom:0}
+@media(min-width:1024px){.hx-step{min-height:62vh;padding-bottom:0;display:flex;flex-direction:column;justify-content:center}.hx-step:first-child{min-height:48vh;justify-content:flex-start;padding-top:4vh}.hx-step:last-child{min-height:48vh}}
+.hx-step.on{opacity:1}@media(max-width:1023px){.hx-step{opacity:.55}.hx-step.on,.hx-step.past{opacity:1}}
+.hx-dot{position:absolute;left:-34px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--ink);border:2px solid rgba(255,255,255,.18);display:grid;place-items:center;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.hx-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:all .4s}
+.hx-step.on .hx-dot,.hx-step.past .hx-dot{border-color:var(--neon);box-shadow:0 0 0 5px rgba(226,255,26,.12)}
+.hx-step.on .hx-dot::after,.hx-step.past .hx-dot::after{background:var(--neon);box-shadow:0 0 10px var(--neon)}
+@media(min-width:1024px){.hx-step .hx-dot{top:auto}.hx-step:not(:first-child) .hx-dot{top:calc(50% - 12px)}}
+.hx-hora{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--neon);letter-spacing:.06em}
+.hx-step h3{font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.2;margin-top:6px;color:#fff}
+@media(min-width:640px){.hx-step h3{font-size:26px}}
+.hx-step p{font-size:15px;line-height:1.6;color:var(--on-dark-mid);margin-top:8px;max-width:520px}
+.hx-step p b{color:#fff;font-weight:600}
+.hx-ganho{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--neon);background:rgba(226,255,26,.08);border:1px solid rgba(226,255,26,.22);padding:5px 10px;border-radius:99px}
+.hx-inline{margin-top:16px}
+@media(min-width:1024px){.hx-inline{display:none}}
+.hx-palco{display:none}
+@media(min-width:1024px){.hx-palco{display:block;position:sticky;top:120px;align-self:start;height:520px}}
+.hx-tela{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(16px) scale(.97);transition:opacity .55s ease,transform .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.hx-tela.on{opacity:1;transform:none}
+.hx-palco::before{content:"";position:absolute;left:50%;top:50%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(226,255,26,.14),transparent 62%);pointer-events:none}
+/* cartões visuais da história */
+.hv{position:relative;width:100%;max-width:400px;border-radius:18px;background:#FFFFFF;color:var(--hi);box-shadow:0 30px 70px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.hv-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid var(--border);background:#FAFAFA;font-size:11px;font-weight:600;color:var(--mid)}
+.hv-top span:first-child{display:flex;align-items:center;gap:6px}.hv-top i{width:7px;height:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 0 3px rgba(226,255,26,.25)}
+.hv-bd{padding:14px;display:flex;flex-direction:column;gap:10px;font-size:13px}
+.hv-pub{border-radius:10px;padding:10px 12px;background:#FBFDF0;border:1px solid var(--neon-border)}
+.hv-pub small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--low)}.hv-pub b{display:block;font-size:13px;margin-top:3px;font-weight:600}
+.hv-chips{display:flex;flex-wrap:wrap;gap:6px}.hv-chips span{font-size:11px;font-weight:600;padding:4px 8px;border-radius:99px;border:1px solid var(--border);color:var(--mid);background:#fff}.hv-chips span.n{background:var(--ink);color:var(--neon);border-color:var(--ink)}
+.hv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:#fff}
+.hv-row b{font-weight:600;font-size:12.5px}.hv-row small{display:block;font-size:11px;color:var(--low);margin-top:1px}
+.hv-ok{flex-shrink:0;font-size:10.5px;font-weight:700;padding:5px 9px;border-radius:7px;background:var(--neon);color:var(--ink);display:inline-flex;align-items:center;gap:4px}
+.hv-ok.esc{background:var(--ink);color:var(--neon)}
+.hv-inp{display:flex;align-items:center;gap:8px;border-radius:10px;padding:9px 12px;border:1px solid var(--border-strong);box-shadow:0 0 0 3px rgba(226,255,26,.25);font-size:12.5px}
+.hv-car{display:inline-block;width:1px;height:14px;background:var(--hi);margin-left:1px;animation:hvCar 1s steps(2) infinite}
+@keyframes hvCar{50%{opacity:0}}
+.hv-prog{height:6px;border-radius:99px;background:#EEF0F3;overflow:hidden}.hv-prog i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#C7D600,var(--neon))}
+.on .hv-prog i,.hv-anim .hv-prog i{animation:hvProg 2.2s cubic-bezier(.3,.7,.3,1) .3s forwards}
+@keyframes hvProg{to{width:100%}}
+.hv-paper{font-family:'Times New Roman',serif;font-size:11.5px;line-height:1.45;color:#333;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.hv-paper b{display:block;font-family:var(--font);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;color:var(--hi)}
+.hv-big{font-size:46px;font-weight:600;letter-spacing:-.035em;line-height:1;color:var(--hi)}
+.hv-big i{font-style:normal;font-size:18px;color:var(--mid);font-weight:500;margin-left:4px}
+.hv-barra{display:flex;height:34px;border-radius:9px;overflow:hidden;gap:2px}.hv-barra span{display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700}
+.hx-step.on .hv,.hx-tela.on .hv{animation:hvPop .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes hvPop{from{transform:translateY(10px) scale(.98)}to{transform:none}}
+.hx-fim{margin-top:44px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+@media(min-width:768px){.hx-fim{flex-direction:row;align-items:center;justify-content:space-between;border-top:1px solid rgba(255,255,255,.08);padding-top:28px}}
+.hx-fim p{font-size:16px;color:var(--on-dark-hi);max-width:560px}.hx-fim p b{color:var(--neon)}
+.hx-honesto{font-size:12px;color:var(--on-dark-low);margin-top:14px}
+
+/* ===================== MOBILE: experiência ===================== */
+@media(max-width:767px){
+  /* capítulo atual no topo */
+  .nav-cap{display:flex;align-items:center;gap:6px;min-width:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark-hi);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nav-cap b{color:var(--ink);background:var(--neon);border-radius:5px;padding:1px 5px;font-weight:600}
+  .nav.cap-on .nav-cap{opacity:1;transform:none}
+  .nav.cap-on .nav-entrar{display:none}
+  .nav .wrap{gap:10px}
+  .nav .brand{height:34px!important}
+  /* toque com resposta */
+  .btn:active{transform:scale(.97)}
+  .perfil:active,.tab:active,.q button:active{transform:scale(.985)}
+  /* abas do tour deslizam com encaixe */
+  .tabs{scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .tab{scroll-snap-align:start;min-width:220px}
+  /* recibo de ferramentas compacto: nome à esquerda, preço à direita */
+  .rc-row{grid-template-columns:30px 1fr auto!important;gap:10px;padding:11px 14px!important;align-items:center}
+  .rc-row .i{width:30px;height:30px;border-radius:8px}.rc-row .i svg{width:14px;height:14px}
+  .rc-row .v{grid-column:auto!important;font-size:13px}.rc-row .v span{display:none}
+  .rc-row small{display:none}
+  .rc-row b{font-size:14px}
+  /* títulos um pouco maiores e mais densos */
+  h2{font-size:30px;letter-spacing:-.025em}
+  section{padding:56px 0}
+  .hero .lead{font-size:15.5px}
+  .hx-step h3{font-size:21px}
+  .hv-big{font-size:40px}
+}
+@media(min-width:768px){.nav-cap{display:none}}
+.bar.esconde{transform:translateY(130%)!important}
+
+@media(prefers-reduced-motion:reduce){.hx-w{opacity:1!important;transform:none!important;filter:none!important}.hx-step{opacity:1!important}.hv-prog i{width:100%!important}*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}.rc-row{opacity:1;transform:none}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -583,7 +685,8 @@ src="https://www.facebook.com/tr?id=1070000679285059&ev=PageView&noscript=1"
       <a href="#faq" data-spy="faq">Dúvidas</a>
     </nav>
     <div style="display:flex;gap:8px;align-items:center">
-      <a class="btn btn-sm btn-ghost-dark" data-app href="https://www.jurisclik.com.br" style="border-color:transparent">Entrar</a>
+      <span class="nav-cap" id="navCap" aria-hidden="true"></span>
+      <a class="btn btn-sm btn-ghost-dark nav-entrar" data-app href="https://www.jurisclik.com.br" style="border-color:transparent">Entrar</a>
       <a class="btn btn-sm btn-neon" data-app href="https://www.jurisclik.com.br">Testar grátis</a>
     </div>
   </div>
@@ -635,10 +738,10 @@ src="https://www.facebook.com/tr?id=1070000679285059&ev=PageView&noscript=1"
 <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
 <!-- PARA ONDE VAI O SEU DIA -->
-<section class="rev" id="dia">
+<section class="rev" id="dia" data-cap="01 · O problema">
   <div class="wrap">
     <div class="dia-hd">
-      <div style="max-width:640px"><h2>Para onde vai o seu dia?</h2><p class="lead" style="margin-top:12px">A maior parte do expediente vai para trabalho que não é faturado: redigir do zero, abrir abas atrás de ementa, conferir andamento. Veja o mesmo dia, lado a lado.</p></div>
+      <div style="max-width:640px"><div class="cap"><b>01</b>O problema</div><h2>Para onde vai o seu dia?</h2><p class="lead" style="margin-top:12px">A maior parte do expediente vai para trabalho que não é faturado: redigir do zero, abrir abas atrás de ementa, conferir andamento. Veja o mesmo dia, lado a lado.</p></div>
       <div class="seg light" role="group" aria-label="Comparar o dia"><button class="on" data-dia="sem">Sem JurisClik</button><button data-dia="com">Com JurisClik</button></div>
     </div>
     <div class="dia">
@@ -651,10 +754,48 @@ src="https://www.facebook.com/tr?id=1070000679285059&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- TOUR -->
-<section class="rev" id="tour">
+<!-- CAPÍTULO 02 · UM DIA COM O JURISCLIK -->
+<section class="hx-dia rev" id="hxdia" data-cap="02 · A virada">
   <div class="wrap">
-    <div style="max-width:760px;margin-bottom:40px"><h2>O produto, tela por tela.</h2><p class="lead" style="margin-top:12px">São as mesmas telas que você vai abrir ao clicar em Testar grátis. Nada aqui é maquete.</p></div>
+    <div style="max-width:720px"><div class="cap"><b>02</b>A virada</div><h2>Agora, o mesmo dia com o JurisClik.</h2><p class="lead" style="margin-top:12px">Role a página e acompanhe um dia comum de escritório, das 8h às 18h. Cada momento é uma função que já está no produto.</p></div>
+    <div class="hx-grid">
+      <div class="hx-steps" id="hxSteps"><span class="hx-rail" aria-hidden="true"><i id="hxFill"></i></span><ol class="hx-ol">
+        <li class="hx-step" data-i="0"><span class="hx-dot" aria-hidden="true"></span>
+          <div class="hx-hora">08:47</div><h3>Chega uma intimação.</h3><p>Você cola a publicação do Diário de Justiça. O JurisClik <b>liga ao processo certo</b> e sugere a providência e o prazo — que vai direto para a agenda.</p><span class="hx-ganho"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nenhum prazo guardado na memória</span>
+          <div class="hx-inline" data-vis="0"></div>
+        </li>
+        <li class="hx-step" data-i="1"><span class="hx-dot" aria-hidden="true"></span>
+          <div class="hx-hora">09:30</div><h3>O cliente precisa de uma réplica.</h3><p>Você conta o caso com as suas palavras. O JurisClik reconhece a peça, extrai os fatos dos documentos e entrega a <b>primeira versão em minutos</b> para você revisar.</p><span class="hx-ganho"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A minuta sai antes do café esfriar</span>
+          <div class="hx-inline" data-vis="1"></div>
+        </li>
+        <li class="hx-step" data-i="2"><span class="hx-dot" aria-hidden="true"></span>
+          <div class="hx-hora">11:10</div><h3>Falta uma jurisprudência.</h3><p>Busca feita na hora, priorizando sites de tribunais. Cada decisão vem com <b>tribunal, número e link da fonte</b>. Um toque e ela entra na peça.</p><span class="hx-ganho"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Zero ementa copiada às cegas</span>
+          <div class="hx-inline" data-vis="2"></div>
+        </li>
+        <li class="hx-step" data-i="3"><span class="hx-dot" aria-hidden="true"></span>
+          <div class="hx-hora">14:00</div><h3>Audiência. Sem susto.</h3><p>O “Seu dia” já mostrava a audiência desde cedo, junto dos prazos e tarefas. Você chega preparado e marca como <b>realizada</b> ao sair.</p><span class="hx-ganho"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>A agenda trabalha por você</span>
+          <div class="hx-inline" data-vis="3"></div>
+        </li>
+        <li class="hx-step" data-i="4"><span class="hx-dot" aria-hidden="true"></span>
+          <div class="hx-hora">16:30</div><h3>Um honorário venceu.</h3><p>O Financeiro avisa quem está em atraso. Você toca em <b>Cobrar</b> e a mensagem sai pronta pelo WhatsApp. Quando pagar, o recibo sai com um toque.</p><span class="hx-ganho"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dinheiro que não fica esquecido</span>
+          <div class="hx-inline" data-vis="4"></div>
+        </li>
+        <li class="hx-step" data-i="5"><span class="hx-dot" aria-hidden="true"></span>
+          <div class="hx-hora">18:00</div><h3>O dia termina na hora.</h3><p>Peças, pesquisas e gestão levaram uma fração do tempo. O que sobrou vira <b>atendimento, captação e honorário</b>.</p><span class="hx-ganho"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mais tempo, mais faturamento</span>
+          <div class="hx-inline" data-vis="5"></div>
+        </li>
+      </ol></div>
+      <div class="hx-palco" id="hxPalco" aria-hidden="true"></div>
+    </div>
+    <div class="hx-fim"><p>Esse é o JurisClik: o trabalho repetitivo sai do caminho e <b>você fica com a parte que só um advogado faz</b>.</p><a class="btn btn-neon" data-app href="https://www.jurisclik.com.br"><span>Viver esse dia — <span data-v="dias">5</span> dias grátis</span></a></div>
+    <p class="hx-honesto">Dia ilustrativo, com dados fictícios. O JurisClik não protocola por você e toda minuta deve ser revisada antes do protocolo.</p>
+  </div>
+</section>
+
+<!-- TOUR -->
+<section class="rev" id="tour" data-cap="03 · O produto">
+  <div class="wrap">
+    <div style="max-width:760px;margin-bottom:40px"><div class="cap"><b>03</b>O produto</div><h2>O produto, tela por tela.</h2><p class="lead" style="margin-top:12px">São as mesmas telas que você vai abrir ao clicar em Testar grátis. Nada aqui é maquete.</p></div>
     <div class="tour">
       <div class="tabs" role="tablist" id="tabs"></div>
       <div id="panels"></div>
@@ -675,9 +816,9 @@ src="https://www.facebook.com/tr?id=1070000679285059&ev=PageView&noscript=1"
 </section>
 
 <!-- PARA QUEM -->
-<section class="rev" id="paraquem">
+<section class="rev" id="paraquem" data-cap="04 · Para quem">
   <div class="wrap">
-    <div style="max-width:760px;margin-bottom:36px"><h2>Feito para quem advoga todos os dias.</h2><p class="lead" style="margin-top:12px">Sozinho, com uma pequena equipe ou num escritório que já fatura bem: o gargalo é o mesmo — horas demais em trabalho que não é cobrado.</p></div>
+    <div style="max-width:760px;margin-bottom:36px"><div class="cap"><b>04</b>Para quem é</div><h2>Feito para quem advoga todos os dias.</h2><p class="lead" style="margin-top:12px">Sozinho, com uma pequena equipe ou num escritório que já fatura bem: o gargalo é o mesmo — horas demais em trabalho que não é cobrado.</p></div>
     <div class="perfis">
       <div class="perfil"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><div class="tg">Advogado autônomo</div><h3>Você é o escritório inteiro.</h3><p>Atende, redige, pesquisa, controla prazo e cobra. O JurisClik assume a parte repetitiva, como um assistente que já sabe o caso.</p><ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Primeira versão da peça em minutos</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Prazos e agenda sem planilha</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Honorários a receber sob controle</li></ul><div class="gn"><span>Mais tempo para atender e captar</span></div></div>
       <div class="perfil"><span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div class="tg">Pequeno escritório</div><h3>Muita demanda, pouca gente.</h3><p>Mais peças saindo com a mesma equipe e o mesmo padrão de qualidade, sem contratar mais uma pessoa para dar conta.</p><ul><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Teses reaproveitadas na biblioteca</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Revisão aponta lacunas antes do protocolo</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Processos, documentos e clientes no mesmo lugar</li></ul><div class="gn"><span>Mais produção, mesma folha</span></div></div>
@@ -689,9 +830,9 @@ src="https://www.facebook.com/tr?id=1070000679285059&ev=PageView&noscript=1"
 </section>
 
 <!-- SIMULADOR -->
-<section class="rev" id="contas">
+<section class="rev" id="contas" data-cap="05 · A conta">
   <div class="wrap">
-    <div style="max-width:760px;margin-bottom:32px"><h2>Quantas horas você recupera por mês?</h2><p class="lead" style="margin-top:12px">Peças, pesquisas e a gestão do escritório. Mova os controles com a sua rotina e a conta aparece na hora.</p></div>
+    <div style="max-width:760px;margin-bottom:32px"><div class="cap"><b>05</b>A sua conta</div><h2>Quantas horas você recupera por mês?</h2><p class="lead" style="margin-top:12px">Peças, pesquisas e a gestão do escritório. Mova os controles com a sua rotina e a conta aparece na hora.</p></div>
     <div class="sim">
       <div class="sim-in">
         <div class="sim-grp">Peças</div>
@@ -743,9 +884,9 @@ src="https://www.facebook.com/tr?id=1070000679285059&ev=PageView&noscript=1"
 </section>
 
 <!-- OFERTA -->
-<section class="rev" id="incluso">
+<section class="rev" id="incluso" data-cap="06 · O valor">
   <div class="wrap">
-    <div class="of-hd"><h2>Quanto isso custaria em ferramentas separadas?</h2><p class="lead" style="margin-top:12px">Cada função do JurisClik substitui uma ferramenta que você pagaria à parte. Somamos com valores de referência conservadores — e mostramos o que você paga aqui.</p></div>
+    <div class="of-hd"><div class="cap"><b>06</b>O valor</div><h2>Quanto isso custaria em ferramentas separadas?</h2><p class="lead" style="margin-top:12px">Cada função do JurisClik substitui uma ferramenta que você pagaria à parte. Somamos com valores de referência conservadores — e mostramos o que você paga aqui.</p></div>
     <div class="of">
       <div class="rc" id="rc">
         <div class="rc-top"><span>O que está incluído</span><span>Valor avulso / mês</span></div>
@@ -776,9 +917,10 @@ src="https://www.facebook.com/tr?id=1070000679285059&ev=PageView&noscript=1"
 </section>
 
 <!-- PREÇO -->
-<section class="dark rev" id="precos">
+<section class="dark rev" id="precos" data-cap="07 · A decisão">
   <div class="wrap">
     <div style="max-width:760px;margin:0 auto;text-align:center">
+      <div class="cap"><b>07</b>A decisão</div>
       <h2>Menos que uma hora de honorários por mês.</h2>
       <p class="lead" style="margin-top:12px">Gestão do escritório ilimitada em todos os planos. Créditos mensais para as ferramentas de inteligência artificial.</p>
       <div class="split">
@@ -815,9 +957,9 @@ src="https://www.facebook.com/tr?id=1070000679285059&ev=PageView&noscript=1"
 </section>
 
 <!-- FAQ -->
-<section class="rev" id="faq">
+<section class="rev" id="faq" data-cap="08 · Dúvidas">
   <div class="wrap">
-    <div class="faq"><h2>Antes de assinar, advogados perguntam:</h2><div class="list" id="faq-list"></div></div>
+    <div class="faq"><div class="cap"><b>08</b>Dúvidas</div><h2>Antes de assinar, advogados perguntam:</h2><div class="list" id="faq-list"></div></div>
   </div>
 </section>
 
@@ -1220,6 +1362,67 @@ const spy=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting) $$
     wrap.addEventListener("pointerleave",function(){el.style.transform="";});
   });
   document.querySelectorAll(".perfil,.panel .mold").forEach(function(c){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect();c.style.setProperty("--cx",(e.clientX-r.left)+"px");c.style.setProperty("--cy",(e.clientY-r.top)+"px");});});
+})();
+</script>
+<script>
+/* ===================== NARRATIVA ===================== */
+(function(){
+  var reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  /* títulos entram palavra por palavra */
+  $$("section h2").forEach(function(h){
+    if(h.children.length) return;
+    var ws=h.textContent.trim().split(/\s+/);
+    h.innerHTML=ws.map(function(w,i){return '<span class="hx-w" style="--i:'+i+'">'+w+'</span>'}).join(" ");
+    if(!h.closest(".rev")) h.classList.add("hx-vis");
+  });
+  /* cartões visuais de cada momento do dia */
+  var OK='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var top=function(t,d){return '<div class="hv-top"><span><i></i>'+t+'</span><span>'+d+'</span></div>'};
+  var V=[
+    '<div class="hv">'+top("Publicações","DJEN")+'<div class="hv-bd"><div class="hv-pub"><small>Publicada hoje · TRT-3</small><b>Intimação para apresentar réplica</b></div><div class="hv-chips"><span class="n">Processo 0004521-88.2026</span><span>TechSolutions LTDA</span></div><div class="hv-row"><div><b>Prazo sugerido: 15 dias</b><small>CLT · data fatal calculada em dias úteis</small></div><span class="hv-ok">'+OK+'Na agenda</span></div></div></div>',
+    '<div class="hv">'+top("Nova peça","Gerador")+'<div class="hv-bd"><div class="hv-inp">preciso responder a contestação da empresa<span class="hv-car"></span></div><div class="hv-row"><div><b>Sugestão: Réplica</b><small>Fatos extraídos de 3 documentos</small></div><span class="hv-ok esc">'+OK+'Identificada</span></div><div class="hv-prog"><i></i></div><div class="hv-paper"><b>Da impugnação aos cartões de ponto</b>Os registros juntados pela reclamada apresentam horários invariáveis, o que lhes retira a força probatória…</div></div></div>',
+    '<div class="hv">'+top("Jurisprudência","busca ao vivo")+'<div class="hv-bd"><div class="hv-chips"><span class="n">TST</span><span>Acórdão</span><span style="background:#EAF7EF;color:#15803D;border-color:#BFE6CC">Fonte oficial</span></div><div style="font-weight:600;font-size:13.5px">Cartões de ponto com horários invariáveis — ônus da prova</div><div style="font-size:12px;color:#667085">“Trecho da ementa citado da própria página do tribunal.”</div><div class="hv-row"><div><b>tst.jus.br ↗</b><small>link para a fonte</small></div><span class="hv-ok">+ Adicionar à peça</span></div></div></div>',
+    '<div class="hv">'+top("Seu dia","hoje")+'<div class="hv-bd"><div class="hv-row" style="border-left:3px solid #1D4ED8"><div><b>14:00 · Audiência de instrução</b><small>Marcos A. × Transportadora</small></div><span class="hv-ok esc">'+OK+'Realizada</span></div><div class="hv-row" style="border-left:3px solid #B91C1C"><div><b>Prazo fatal · Réplica</b><small>Camila R. × Indústria Têxtil</small></div><span class="hv-ok esc">'+OK+'Cumprido</span></div><div class="hv-row" style="border-left:3px solid #6B6F00"><div><b>16:00 · Atendimento online</b><small>Dona Célia</small></div><span class="hv-ok">Próximo</span></div></div></div>',
+    '<div class="hv">'+top("Financeiro","a receber")+'<div class="hv-bd"><div class="hv-row" style="background:#FFF7F7;border-color:#F5C2C2"><div><b>R$ 2.100,00 · em atraso</b><small>Camila R. · venceu há 6 dias</small></div><span class="hv-ok" style="background:#25D366;color:#fff">Cobrar</span></div><div style="font-size:12px;color:#475467;background:#F2F4F7;border-radius:10px 10px 10px 2px;padding:9px 11px">Olá, Camila! Passando para lembrar da parcela dos honorários, vencida em 24/11…</div><div class="hv-row"><div><b>Recibo em PDF</b><small>gerado quando o pagamento entra</small></div><span class="hv-ok esc">'+OK+'1 toque</span></div></div></div>',
+    '<div class="hv">'+top("Fim do expediente","18:00")+'<div class="hv-bd"><div style="font-size:12px;color:#667085">Tempo devolvido hoje</div><div class="hv-big">6h36<i>livres</i></div><div class="hv-barra"><span style="flex:1.2;background:#111318;color:#fff">peças</span><span style="flex:.5;background:#475467;color:#fff"></span><span style="flex:.7;background:#98A2B3"></span><span style="flex:6.6;background:#E2FF1A;color:#111318">atender · captar · faturar</span></div><div style="font-size:11.5px;color:#98A2B3">Mesmo dia ilustrativo da seção anterior.</div></div></div>'
+  ];
+  var palco=$("#hxPalco");
+  if(palco) palco.innerHTML=V.map(function(v,i){return '<div class="hx-tela" data-i="'+i+'">'+v+'</div>'}).join("");
+  $$(".hx-inline").forEach(function(el){el.innerHTML=V[+el.dataset.vis]});
+  var steps=$$(".hx-step"), telas=$$(".hx-tela"), fill=$("#hxFill"), lista=$("#hxSteps");
+  var ativo=-1;
+  function marcar(i){
+    if(i===ativo) return; ativo=i;
+    steps.forEach(function(s,k){s.classList.toggle("on",k===i);s.classList.toggle("past",k<i)});
+    telas.forEach(function(t,k){t.classList.toggle("on",k===i)});
+  }
+  if(reduz||!steps.length){steps.forEach(function(s){s.classList.add("on")});telas.forEach(function(t,k){t.classList.toggle("on",k===0)});if(fill)fill.style.height="100%";}
+  else{
+    var t=false;
+    function tick(){
+      t=false; var vh=innerHeight, alvo=vh*0.55, melhor=0, dist=1e9;
+      steps.forEach(function(s,k){var r=s.getBoundingClientRect(); var c=r.top+Math.min(r.height,240)/2; var d=Math.abs(c-alvo); if(d<dist){dist=d;melhor=k}});
+      marcar(melhor);
+      if(fill&&lista){var r=lista.getBoundingClientRect(); var p=(alvo-r.top)/(r.height||1); fill.style.height=(Math.max(0,Math.min(1,p))*100)+"%";}
+    }
+    addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(tick)}},{passive:true});
+    addEventListener("resize",tick); tick();
+  }
+  /* celular: capítulo atual no topo + barra fixa some onde já existe chamada */
+  var nav=$("#nav"), navCap=$("#navCap"), bar=$("#bar");
+  var caps=$$("[data-cap]"), finais=[$("#precos"),$("#hxdia .hx-fim"),$(".cta-final")].filter(Boolean);
+  var visiveis=new Set();
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting&&navCap){navCap.innerHTML=en.target.dataset.cap.replace(/^(\d+) · /,'<b>$1</b>');}
+    })},{rootMargin:"-45% 0px -50% 0px"});
+    caps.forEach(function(c){io.observe(c)});
+    var io2=new IntersectionObserver(function(es){es.forEach(function(en){en.isIntersecting?visiveis.add(en.target):visiveis.delete(en.target)}); if(bar) bar.classList.toggle("esconde",visiveis.size>0)},{threshold:.15});
+    finais.forEach(function(f){io2.observe(f)});
+  }
+  var heroFim=$(".hero");
+  addEventListener("scroll",function(){ if(nav&&heroFim) nav.classList.toggle("cap-on", heroFim.getBoundingClientRect().bottom<70 && navCap && navCap.textContent.length>0); },{passive:true});
 })();
 </script>
 <script>
